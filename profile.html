@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>vigneshn-codes — Developer Profile Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #06080d;
+  --s1: #0c0f18;
+  --s2: #111520;
+  --s3: #171c2b;
+  --s4: #1d2435;
+  --bd: #232c40;
+  --bd2: #2c3852;
+  --gold: #f5a623;
+  --gold2: #e8921a;
+  --violet: #7c6af5;
+  --violet2: #9b8cf8;
+  --teal: #12c2b8;
+  --pink: #f06292;
+  --green: #4caf50;
+  --blue: #4a9eff;
+  --py: #f7c948;
+  --ts: #4a9eff;
+  --js: #f0db4f;
+  --txt: #dce8f5;
+  --txt2: #7a96b8;
+  --txt3: #3d5470;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Geometric background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(124,106,245,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(245,166,35,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(18,194,184,0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 28px 60px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── HERO HEADER ── */
+.hero {
+  padding: 52px 0 44px;
+  border-bottom: 1px solid var(--bd);
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 28px;
+  align-items: center;
+  animation: fadeUp 0.8s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.ava {
+  width: 80px; height: 80px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #1a1f35, #222b42);
+  border: 1px solid var(--bd2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: -2px;
+  position: relative;
+  flex-shrink: 0;
+}
+.ava::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(245,166,35,0.15), transparent);
+}
+.ava-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 24px;
+  border: 1px solid rgba(245,166,35,0.25);
+  animation: ring-pulse 3s ease-in-out infinite;
+}
+@keyframes ring-pulse {
+  0%,100% { opacity:0.4; transform:scale(1); }
+  50% { opacity:0.9; transform:scale(1.02); }
+}
+
+.hero-info h1 {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  margin-bottom: 5px;
+  color: var(--txt);
+}
+.hero-info .sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--gold);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-info .sub::before { content:'@'; }
+.dot-sep { color: var(--txt3); }
+.hero-info .bio {
+  font-size: 14px;
+  color: var(--txt2);
+  font-weight: 300;
+  max-width: 560px;
+  line-height: 1.65;
+}
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.archetype-box {
+  background: linear-gradient(135deg, rgba(124,106,245,0.12), rgba(124,106,245,0.04));
+  border: 1px solid rgba(124,106,245,0.3);
+  border-radius: 12px;
+  padding: 12px 18px;
+  text-align: right;
+}
+.archetype-box .ab-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--txt3);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.archetype-box .ab-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--violet2);
+}
+
+.stat-row {
+  display: flex;
+  gap: 8px;
+}
+.stat-b {
+  background: var(--s2);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  padding: 8px 14px;
+  text-align: center;
+}
+.stat-b .n {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--txt);
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+.stat-b .l {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--txt3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 3px;
+}
+
+/* ── SECTION DIVIDER ── */
+.sec-div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 36px 0 20px;
+  animation: fadeUp 0.6s ease both;
+  animation-delay: 0.1s;
+}
+.sec-div .idx {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--txt3);
+}
+.sec-div h2 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--txt2);
+}
+.sec-div .rule { flex:1; height:1px; background:var(--bd); }
+
+/* ── CARDS ── */
+.card {
+  background: var(--s1);
+  border: 1px solid var(--bd);
+  border-radius: 18px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.25s;
+  animation: fadeUp 0.7s ease both;
+}
+.card:hover {
+  border-color: var(--bd2);
+  transform: translateY(-2px);
+}
+.card-shine {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(245,166,35,0.3), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card:hover .card-shine { opacity: 1; }
+
+.clabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--txt3);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.clabel .cdot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.clabel .cdot.violet { background: var(--violet); }
+.clabel .cdot.teal   { background: var(--teal); }
+.clabel .cdot.pink   { background: var(--pink); }
+.clabel .cdot.blue   { background: var(--blue); }
+
+/* ── GRID LAYOUTS ── */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.col2 { grid-column: span 2; }
+.col3 { grid-column: span 3; }
+
+/* ── PERSONALITY ── */
+.p-type {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  background: linear-gradient(100deg, var(--txt) 40%, var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.p-desc {
+  font-size: 13px;
+  color: var(--txt2);
+  line-height: 1.75;
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid;
+  letter-spacing: 0.04em;
+}
+.tg { color:var(--gold); border-color:rgba(245,166,35,0.25); background:rgba(245,166,35,0.07); }
+.tv { color:var(--violet2); border-color:rgba(155,140,248,0.25); background:rgba(155,140,248,0.07); }
+.tt { color:var(--teal); border-color:rgba(18,194,184,0.25); background:rgba(18,194,184,0.07); }
+.tp { color:var(--pink); border-color:rgba(240,98,146,0.25); background:rgba(240,98,146,0.07); }
+.tb { color:var(--blue); border-color:rgba(74,158,255,0.25); background:rgba(74,158,255,0.07); }
+
+/* ── RADAR ── */
+.radar-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.radar-leg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 12px;
+  width: 100%;
+}
+.rleg-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--txt3);
+}
+.rleg-dot {
+  width: 7px; height: 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── LANG BARS ── */
+.lang-list { display:flex; flex-direction:column; gap:16px; }
+.lang-row-top { display:flex; justify-content:space-between; margin-bottom:7px; align-items:center; }
+.lang-nm {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--txt);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ldot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.lpct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--txt3);
+}
+.ltrack {
+  height: 5px;
+  background: var(--s3);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.lfill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 1.8s cubic-bezier(0.16,1,0.3,1);
+}
+
+/* ── SCORES ── */
+.score-list { display:flex; flex-direction:column; gap:16px; }
+.sc-hd { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:7px; }
+.sc-lbl { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--txt2); }
+.sc-val { font-size:14px; font-weight:700; color:var(--txt); letter-spacing:-0.5px; }
+.sc-track { height:5px; background:var(--s3); border-radius:999px; overflow:hidden; }
+.sc-fill {
+  height:100%;
+  border-radius:999px;
+  background: linear-gradient(90deg, var(--gold2), var(--gold));
+  transition: width 1.8s cubic-bezier(0.16,1,0.3,1);
+}
+.sc-fill.v { background: linear-gradient(90deg,#5a4ee0,var(--violet2)); }
+.sc-fill.t { background: linear-gradient(90deg,#0a9e96,var(--teal)); }
+.sc-fill.p { background: linear-gradient(90deg,#c23a6e,var(--pink)); }
+
+/* ── STRENGTHS ── */
+.str-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.str-item {
+  background: var(--s2);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.str-item:hover { border-color:var(--bd2); }
+.str-item::before {
+  content:'';
+  position:absolute;
+  top:0; left:0;
+  width:3px; height:100%;
+}
+.sg::before { background:var(--gold); }
+.sv::before { background:var(--violet); }
+.st::before { background:var(--teal); }
+.sp::before { background:var(--pink); }
+.sb::before { background:var(--blue); }
+
+.str-title { font-size:13px; font-weight:700; color:var(--txt); margin-bottom:6px; }
+.str-desc  { font-size:12px; color:var(--txt2); line-height:1.65; font-weight:300; }
+.str-ev {
+  margin-top:8px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  color:var(--txt3);
+  background:var(--s3);
+  padding:4px 8px;
+  border-radius:4px;
+  display:inline-block;
+}
+
+/* ── REPOS ── */
+.repo-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.repo-c {
+  background:var(--s2);
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:16px;
+  transition:border-color 0.3s, background 0.3s;
+}
+.repo-c:hover { border-color:var(--bd2); background:var(--s3); }
+.rh { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; }
+.rname { font-size:13px; font-weight:700; color:var(--gold); }
+.rlang {
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  padding:3px 8px;
+  border-radius:4px;
+  border:1px solid;
+  white-space:nowrap;
+}
+.lpy { color:var(--py); border-color:rgba(247,201,72,0.3); background:rgba(247,201,72,0.08); }
+.lts { color:var(--ts); border-color:rgba(74,158,255,0.3); background:rgba(74,158,255,0.08); }
+.ljs { color:var(--js); border-color:rgba(240,219,79,0.3); background:rgba(240,219,79,0.08); }
+.rdesc { font-size:12px; color:var(--txt2); line-height:1.6; font-weight:300; margin-bottom:10px; }
+.rtags { display:flex; flex-wrap:wrap; gap:5px; }
+.rtag {
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  color:var(--txt3);
+  background:var(--s3);
+  padding:2px 7px;
+  border-radius:3px;
+}
+
+/* ── BLIND SPOTS ── */
+.bs-list { display:flex; flex-direction:column; gap:10px; }
+.bs-item {
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding:13px 15px;
+  background:var(--s2);
+  border:1px solid var(--bd);
+  border-radius:10px;
+  border-left:3px solid var(--pink);
+}
+.bs-ic { font-size:15px; flex-shrink:0; margin-top:2px; }
+.bs-title { font-size:13px; font-weight:600; color:var(--txt); margin-bottom:4px; }
+.bs-desc { font-size:12px; color:var(--txt2); line-height:1.65; font-weight:300; }
+
+/* ── COLLAB ── */
+.cl-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.cl-item {
+  background:var(--s2);
+  border:1px solid var(--bd);
+  border-radius:10px;
+  padding:14px;
+}
+.cl-lbl { font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--txt3); text-transform:uppercase; letter-spacing:0.18em; margin-bottom:5px; }
+.cl-val { font-size:14px; font-weight:700; color:var(--txt); margin-bottom:4px; letter-spacing:-0.3px; }
+.cl-sub { font-size:11px; color:var(--txt2); line-height:1.55; font-weight:300; }
+
+/* ── HABITS ── */
+.hab-list { display:flex; flex-direction:column; gap:12px; }
+.hab-item { display:flex; gap:12px; align-items:flex-start; }
+.hab-num {
+  width:22px; height:22px;
+  border-radius:6px;
+  background:rgba(245,166,35,0.1);
+  border:1px solid rgba(245,166,35,0.25);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  color:var(--gold);
+  flex-shrink:0;
+  margin-top:1px;
+}
+.hab-txt { font-size:12px; color:var(--txt2); line-height:1.65; font-weight:300; }
+.hab-txt strong { color:var(--txt); font-weight:600; }
+
+/* ── TECH STACK GRID ── */
+.tech-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tech-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--bd2);
+  background: var(--s2);
+  color: var(--txt2);
+  transition: all 0.2s;
+}
+.tech-pill:hover { border-color:var(--bd2); color:var(--txt); }
+.tech-pill.cat-ai { border-color:rgba(124,106,245,0.3); color:var(--violet2); background:rgba(124,106,245,0.07); }
+.tech-pill.cat-be { border-color:rgba(18,194,184,0.3); color:var(--teal); background:rgba(18,194,184,0.07); }
+.tech-pill.cat-fe { border-color:rgba(74,158,255,0.3); color:var(--blue); background:rgba(74,158,255,0.07); }
+.tech-pill.cat-db { border-color:rgba(245,166,35,0.3); color:var(--gold); background:rgba(245,166,35,0.07); }
+.tech-pill.cat-ops { border-color:rgba(240,98,146,0.3); color:var(--pink); background:rgba(240,98,146,0.07); }
+
+.tech-section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--txt3);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  width: 100%;
+  margin-top: 8px;
+  margin-bottom: 2px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--bd);
+}
+.tech-section-label:first-child { margin-top: 0; }
+
+/* ── ROLES ── */
+.roles-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+.role-c {
+  background:var(--s2);
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:18px 14px;
+  text-align:center;
+  transition:transform 0.3s, border-color 0.3s;
+  position:relative;
+  overflow:hidden;
+}
+.role-c.primary { border-color:rgba(245,166,35,0.3); background:linear-gradient(135deg,rgba(245,166,35,0.06),var(--s2)); }
+.role-c.emerging { border-color:rgba(124,106,245,0.25); background:linear-gradient(135deg,rgba(124,106,245,0.05),var(--s2)); }
+.role-c:hover { transform:translateY(-3px); }
+.role-fit {
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.rf-p { color:var(--gold); }
+.rf-e { color:var(--violet2); }
+.role-ic { font-size:24px; margin-bottom:8px; display:block; }
+.role-nm {
+  font-size:12px;
+  font-weight:700;
+  color:var(--txt);
+  line-height:1.3;
+  margin-bottom:8px;
+}
+.role-pct { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--txt3); }
+.role-bar { height:3px; background:var(--s3); border-radius:999px; margin-top:5px; overflow:hidden; }
+.role-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,var(--gold2),var(--gold)); }
+.role-fill.v { background:linear-gradient(90deg,#5a4ee0,var(--violet2)); }
+
+/* ── ACHIEVEMENTS ── */
+.ach-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.ach-item {
+  background:var(--s2);
+  border:1px solid var(--bd);
+  border-radius:10px;
+  padding:14px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  transition:border-color 0.3s;
+}
+.ach-item:hover { border-color:var(--bd2); }
+.ach-ic { font-size:22px; flex-shrink:0; }
+.ach-nm { font-size:12px; font-weight:600; color:var(--txt); }
+.ach-desc { font-size:11px; color:var(--txt2); font-weight:300; margin-top:2px; }
+
+/* ── FOOTER ── */
+footer {
+  border-top:1px solid var(--bd);
+  margin-top:40px;
+  padding:22px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.fl { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--txt3); }
+.fr { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--txt3); display:flex; gap:18px; }
+.fr em { color:var(--gold); font-style:normal; }
+
+/* Responsive */
+@media(max-width:960px) {
+  .grid-3 { grid-template-columns:1fr 1fr; }
+  .col3 { grid-column:span 2; }
+  .roles-grid { grid-template-columns:repeat(3,1fr); }
+  .hero { grid-template-columns:80px 1fr; }
+  .hero-right { grid-column:span 2; flex-direction:row; align-items:center; }
+}
+@media(max-width:640px) {
+  .grid-3,.grid-2 { grid-template-columns:1fr; }
+  .col2,.col3 { grid-column:span 1; }
+  .str-grid,.cl-grid,.ach-grid { grid-template-columns:1fr; }
+  .repo-grid { grid-template-columns:1fr; }
+  .roles-grid { grid-template-columns:repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="ava">
+    <div class="ava-ring"></div>
+    VN
+  </div>
+  <div class="hero-info">
+    <h1>Vignesh Nagarajan</h1>
+    <div class="sub">vigneshn-codes <span class="dot-sep">·</span> Lead Engineer @ PwC <span class="dot-sep">·</span> Bangalore, India</div>
+    <div class="bio">Lead Engineer (Python / Node.js / React / AI / GenAI) with 11+ years of software engineering experience. Specialized in enterprise web applications, LLMs, RAG systems, Prompt Engineering, and Vector Databases. Working across Healthcare, Banking, and Finance domains.</div>
+  </div>
+  <div class="hero-right">
+    <div class="archetype-box">
+      <div class="ab-lbl">Archetype</div>
+      <div class="ab-val">Product Engineer<br/>+ AI/GenAI Specialist</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-b"><div class="n">76</div><div class="l">Repos</div></div>
+      <div class="stat-b"><div class="n">4</div><div class="l">Followers</div></div>
+      <div class="stat-b"><div class="n">11+</div><div class="l">Yrs Exp</div></div>
+      <div class="stat-b"><div class="n">3</div><div class="l">Achiev.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1 — PERSONALITY + RADAR + LANG -->
+<div class="sec-div"><span class="idx">01</span><h2>Developer Personality</h2><div class="rule"></div></div>
+<div class="grid-3">
+
+  <div class="card col2" style="animation-delay:0.05s">
+    <div class="card-shine"></div>
+    <div class="clabel"><span class="cdot"></span>Personality Type</div>
+    <div class="p-type">Product Engineer<br/>+ AI/GenAI Specialist</div>
+    <div class="p-desc">Vignesh presents as an application-layer engineer who has deliberately pivoted toward AI/GenAI at senior depth. With 11+ years of full-stack experience and current hands-on work with LangChain, LangGraph, RAG pipelines, and vector databases at PwC, the profile reflects a practitioner who bridges enterprise software engineering and applied AI — not a researcher, but an engineer who ships AI-powered products in regulated industries (Healthcare, Banking, Finance). The pinned repositories — local DeepSeek, local LLaMA OCR, RAG agents, FastAPI, LinkedIn banner AI — confirm a consistent focus on building with models, not training them.</div>
+    <div class="tag-row">
+      <span class="tag tg">Enterprise AI Builder</span>
+      <span class="tag tv">RAG Practitioner</span>
+      <span class="tag tt">Full-Stack Generalist</span>
+      <span class="tag tp">Prompt Engineer</span>
+      <span class="tag tb">Local LLM Tinkerer</span>
+      <span class="tag tg">Cross-Domain Engineer</span>
+      <span class="tag tv">LangGraph Developer</span>
+    </div>
+  </div>
+
+  <div class="card" style="animation-delay:0.1s">
+    <div class="card-shine"></div>
+    <div class="clabel"><span class="cdot violet"></span>Skill Profile</div>
+    <div class="radar-center">
+      <svg width="185" height="185" viewBox="0 0 200 200">
+        <defs>
+          <filter id="glow2">
+            <feGaussianBlur stdDeviation="2.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- grid -->
+        <polygon points="100,18 165,59 165,141 100,182 35,141 35,59" fill="none" stroke="#1d2435" stroke-width="1"/>
+        <polygon points="100,38 149,69 149,131 100,162 51,131 51,69" fill="none" stroke="#1d2435" stroke-width="1"/>
+        <polygon points="100,58 133,79 133,121 100,142 67,121 67,79" fill="none" stroke="#1d2435" stroke-width="1"/>
+        <polygon points="100,78 117,89 117,111 100,122 83,111 83,89" fill="none" stroke="#1d2435" stroke-width="1"/>
+        <!-- axes -->
+        <line x1="100" y1="18" x2="100" y2="182" stroke="#1d2435" stroke-width="1"/>
+        <line x1="35" y1="59" x2="165" y2="141" stroke="#1d2435" stroke-width="1"/>
+        <line x1="165" y1="59" x2="35" y2="141" stroke="#1d2435" stroke-width="1"/>
+        <!-- data: GenAI 95, FullStack 88, Prompt Eng 90, Backend 85, Infra 40, ML/Research 55 -->
+        <polygon points="100,22 162,63 148,130 100,168 62,122 57,72" fill="rgba(245,166,35,0.1)" stroke="#f5a623" stroke-width="1.5" filter="url(#glow2)"/>
+        <circle cx="100" cy="22" r="3" fill="#f5a623"/>
+        <circle cx="162" cy="63" r="3" fill="#f5a623"/>
+        <circle cx="148" cy="130" r="3" fill="#f5a623"/>
+        <circle cx="100" cy="168" r="3" fill="#f5a623"/>
+        <circle cx="62" cy="122" r="3" fill="#f06292"/>
+        <circle cx="57" cy="72" r="3" fill="#f06292"/>
+        <!-- labels -->
+        <text x="100" y="12" text-anchor="middle" fill="#7a96b8" font-size="7.5" font-family="JetBrains Mono, monospace">GenAI/LLM</text>
+        <text x="175" y="60" text-anchor="start" fill="#7a96b8" font-size="7.5" font-family="JetBrains Mono, monospace">Full-Stack</text>
+        <text x="168" y="136" text-anchor="start" fill="#7a96b8" font-size="7.5" font-family="JetBrains Mono, monospace">Prompt Eng</text>
+        <text x="100" y="196" text-anchor="middle" fill="#7a96b8" font-size="7.5" font-family="JetBrains Mono, monospace">Backend</text>
+        <text x="24" y="136" text-anchor="end" fill="#f06292" font-size="7.5" font-family="JetBrains Mono, monospace">Infra</text>
+        <text x="24" y="60" text-anchor="end" fill="#f06292" font-size="7.5" font-family="JetBrains Mono, monospace">ML/Research</text>
+      </svg>
+    </div>
+    <div class="radar-leg">
+      <div class="rleg-item"><span class="rleg-dot" style="background:var(--gold)"></span>Strength</div>
+      <div class="rleg-item"><span class="rleg-dot" style="background:var(--pink)"></span>Gap area</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SECTION 2 — LANGUAGES + SCORES -->
+<div class="sec-div" style="animation-delay:0.15s"><span class="idx">02</span><h2>Languages & Scores</h2><div class="rule"></div></div>
+<div class="grid-3">
+
+  <div class="card" style="animation-delay:0.1s">
+    <div class="card-shine"></div>
+    <div class="clabel"><span class="cdot teal"></span>Primary Languages</div>
+    <div class="lang-list">
+      <div>
+        <div class="lang-row-top">
+          <div class="lang-nm"><span class="ldot" style="background:var(--py)"></span>Python</div>
+          <div class="lpct">65%</div>
+        </div>
+        <div class="ltrack"><div class="lfill" style="width:0%;background:var(--py)" data-w="65%"></div></div>
+      </div>
+      <div>
+        <div class="lang-row-top">
+          <div class="lang-nm"><span class="ldot" style="background:var(--ts)"></span>TypeScript</div>
+          <div class="lpct">18%</div>
+        </div>
+        <div class="ltrack"><div class="lfill" style="width:0%;background:var(--ts)" data-w="18%"></div></div>
+      </div>
+      <div>
+        <div class="lang-row-top">
+          <div class="lang-nm"><span class="ldot" style="background:var(--js)"></span>JavaScript</div>
+          <div class="lpct">10%</div>
+        </div>
+        <div class="ltrack"><div class="lfill" style="width:0%;background:var(--js)" data-w="10%"></div></div>
+      </div>
+      <div>
+        <div class="lang-row-top">
+          <div class="lang-nm"><span class="ldot" style="background:#89d18b"></span>Other</div>
+          <div class="lpct">7%</div>
+        </div>
+        <div class="ltrack"><div class="lfill" style="width:0%;background:#89d18b" data-w="7%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="animation-delay:0.15s">
+    <div class="card-shine"></div>
+    <div class="clabel"><span class="cdot"></span>Engineering Scores</div>
+    <div class="score-list">
+      <div>
+        <div class="sc-hd"><span class="sc-lbl">GenAI / LLM Depth</span><span class="sc-val">95</span></div>
+        <div class="sc-track"><div class="sc-fill" style="width:0%" data-w="95%"></div></div>
+      </div>
+      <div>
+        <div class="sc-hd"><span class="sc-lbl">Prompt Engineering</span><span class="sc-val">90</span></div>
+        <div class="sc-track"><div class="sc-fill" style="width:0%" data-w="90%"></div></div>
+      </div>
+      <div>
+        <div class="sc-hd"><span class="sc-lbl">Full-Stack Breadth</span><span class="sc-val">88</span></div>
+        <div class="sc-track"><div class="sc-fill v" style="width:0%" data-w="88%"></div></div>
+      </div>
+      <div>
+        <div class="sc-hd"><span class="sc-lbl">Backend / APIs</span><span class="sc-val">85</span></div>
+        <div class="sc-track"><div class="sc-fill v" style="width:0%" data-w="85%"></div></div>
+      </div>
+      <div>
+        <div class="sc-hd"><span class="sc-lbl">ML / Model Research</span><span class="sc-val">55</span></div>
+        <div class="sc-track"><div class="sc-fill t" style="width:0%" data-w="55%"></div></div>
+      </div>
+      <div>
+        <div class="sc-hd"><span class="sc-lbl">Infra / DevOps</span><span class="sc-val">42</span></div>
+        <div class="sc-track"><div class="sc-fill p" style="width:0%" data-w="42%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="animation-delay:0.2s">
+    <div class="card-shine"></div>
+    <div class="clabel"><span class="cdot violet"></span>GitHub Achievements</div>
+    <div class="ach-grid" style="grid-template-columns:1fr; gap:8px;">
+      <div class="ach-item">
+        <div class="ach-ic">⚡</div>
+        <div><div class="ach-nm">Quickdraw</div><div class="ach-desc">Closed an issue or PR within 5 minutes of opening — signals rapid iteration habit</div></div>
+      </div>
+      <div class="ach-item">
+        <div class="ach-ic">🦈</div>
+        <div><div class="ach-nm">Pull Shark</div><div class="ach-desc">Had 2+ merged pull requests — confirms collaborative code contribution activity</div></div>
+      </div>
+      <div class="ach-item">
+        <div class="ach-ic">🏔</div>
+        <div><div class="ach-nm">Arctic Code Vault</div><div class="ach-desc">Code preserved in GitHub's 2020 Arctic archive — contributes to public repo history</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SECTION 3 — TECH STACK -->
+<div class="sec-div" style="animation-delay:0.2s"><span class="idx">03</span><h2>Full Tech Stack</h2><div class="rule"></div></div>
+<div class="card col3" style="animation-delay:0.15s">
+  <div class="card-shine"></div>
+  <div class="clabel"><span class="cdot violet"></span>Declared Technologies from Profile</div>
+  <div class="tech-grid">
+    <div class="tech-section-label">AI / GenAI / LLM</div>
+    <span class="tech-pill cat-ai">OpenAI</span>
+    <span class="tech-pill cat-ai">LangChain</span>
+    <span class="tech-pill cat-ai">LangGraph</span>
+    <span class="tech-pill cat-ai">RAG</span>
+    <span class="tech-pill cat-ai">Vector DB</span>
+    <span class="tech-pill cat-ai">Embeddings</span>
+    <span class="tech-pill cat-ai">Prompt Engineering</span>
+    <span class="tech-pill cat-ai">TensorFlow</span>
+    <span class="tech-pill cat-ai">PyTorch</span>
+    <span class="tech-pill cat-ai">scikit-learn</span>
+    <span class="tech-pill cat-ai">Pandas</span>
+    <span class="tech-pill cat-ai">NumPy</span>
+    <span class="tech-pill cat-ai">Jupyter</span>
+
+    <div class="tech-section-label">Backend & APIs</div>
+    <span class="tech-pill cat-be">Python</span>
+    <span class="tech-pill cat-be">Node.js</span>
+    <span class="tech-pill cat-be">Express.js</span>
+    <span class="tech-pill cat-be">Flask</span>
+    <span class="tech-pill cat-be">FastAPI</span>
+    <span class="tech-pill cat-be">GraphQL</span>
+    <span class="tech-pill cat-be">TypeScript</span>
+    <span class="tech-pill cat-be">Postman</span>
+
+    <div class="tech-section-label">Frontend & Web</div>
+    <span class="tech-pill cat-fe">React.js</span>
+    <span class="tech-pill cat-fe">JavaScript</span>
+    <span class="tech-pill cat-fe">CSS3</span>
+    <span class="tech-pill cat-fe">Bootstrap</span>
+    <span class="tech-pill cat-fe">Streamlit</span>
+
+    <div class="tech-section-label">Databases</div>
+    <span class="tech-pill cat-db">MongoDB</span>
+    <span class="tech-pill cat-db">PostgreSQL</span>
+    <span class="tech-pill cat-db">MySQL</span>
+    <span class="tech-pill cat-db">Redis</span>
+    <span class="tech-pill cat-db">SQLite</span>
+    <span class="tech-pill cat-db">MS SQL Server</span>
+
+    <div class="tech-section-label">DevOps & Cloud</div>
+    <span class="tech-pill cat-ops">Docker</span>
+    <span class="tech-pill cat-ops">Azure</span>
+    <span class="tech-pill cat-ops">Nginx</span>
+    <span class="tech-pill cat-ops">Oracle Cloud</span>
+    <span class="tech-pill cat-ops">Git</span>
+    <span class="tech-pill cat-ops">Jira</span>
+    <span class="tech-pill cat-ops">SonarQube</span>
+    <span class="tech-pill cat-ops">Datadog</span>
+  </div>
+</div>
+
+<!-- SECTION 4 — STRENGTHS -->
+<div class="sec-div" style="animation-delay:0.2s"><span class="idx">04</span><h2>Engineering Strengths</h2><div class="rule"></div></div>
+<div class="card col3" style="animation-delay:0.15s">
+  <div class="card-shine"></div>
+  <div class="clabel"><span class="cdot"></span>Evidence-Based Strength Assessment</div>
+  <div class="str-grid">
+    <div class="str-item sg">
+      <div class="str-title">Applied GenAI & RAG Systems</div>
+      <div class="str-desc">Demonstrates hands-on LangChain, LangGraph, RAG, and vector DB work both in pinned repos and declared tech stack. The local_rag_agent repo confirms ability to build end-to-end retrieval-augmented generation pipelines. At PwC, this translates to enterprise-scale AI deployments.</div>
+      <div class="str-ev">→ local_rag_agent + LangGraph stack</div>
+    </div>
+    <div class="str-item sv">
+      <div class="str-title">Local LLM Deployment & Experimentation</div>
+      <div class="str-desc">Two distinct pinned repos — local DeepSeek chatGPT and local LLaMA 3.2 OCR vision — indicate active offline model deployment work. This is a rare signal: the developer not only consumes LLM APIs but also runs inference locally, which implies awareness of compute, quantization, and model configuration concerns.</div>
+      <div class="str-ev">→ local-chatgpt-with-DeepSeek, local-llama3.2-ocr-vision</div>
+    </div>
+    <div class="str-item st">
+      <div class="str-title">Full-Stack Enterprise Engineering</div>
+      <div class="str-desc">Eleven years of enterprise web application development across Python, Node.js, and React.js. Cross-domain delivery (Healthcare, Banking, Finance) implies exposure to compliance constraints, data governance, and multi-stakeholder product requirements — environments where engineering judgment matters beyond raw code quality.</div>
+      <div class="str-ev">→ PwC Lead Engineer, 11+ yr span</div>
+    </div>
+    <div class="str-item sp">
+      <div class="str-title">API Design & FastAPI Fluency</div>
+      <div class="str-desc">The FastAPI-learn pinned repo combined with Flask, Express.js, GraphQL, and Node.js stack indicates multi-framework API development experience. The explicit FastAPI repo signals a recent investment in modern Python async API patterns, well-suited to AI backend services.</div>
+      <div class="str-ev">→ FastAPi-learn repo (pinned)</div>
+    </div>
+    <div class="str-item sb">
+      <div class="str-title">Prompt-Driven Product Building</div>
+      <div class="str-desc">The LinkedIn banner generation AI repo using TypeScript signals the ability to build complete prompt-driven product experiences — not just backend chains, but user-facing AI tools. This is a Product Engineer signal: builds finished things, not just plumbing.</div>
+      <div class="str-ev">→ linkedin-banner-generation-ai (TypeScript)</div>
+    </div>
+    <div class="str-item sg">
+      <div class="str-title">Cross-Domain Team Leadership</div>
+      <div class="str-desc">Lead Engineer role at PwC with confirmed cross-functional team leadership across regulated industries. This is non-technical signal visible from public profile that implies architectural ownership, stakeholder management, and delivery accountability beyond individual contribution.</div>
+      <div class="str-ev">→ Lead Engineer @ PwC (self-declared)</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5 — REPOS -->
+<div class="sec-div" style="animation-delay:0.2s"><span class="idx">05</span><h2>Notable Repositories</h2><div class="rule"></div></div>
+<div class="card col3" style="animation-delay:0.15s">
+  <div class="card-shine"></div>
+  <div class="clabel"><span class="cdot teal"></span>Pinned & Notable Public Work</div>
+  <div class="repo-grid">
+    <div class="repo-c">
+      <div class="rh">
+        <div class="rname">local_rag_agent</div>
+        <div class="rlang lpy">Python</div>
+      </div>
+      <div class="rdesc">End-to-end RAG agent built locally. Demonstrates retrieval pipeline design, embedding management, and LLM-grounded answer generation without cloud API dependency.</div>
+      <div class="rtags"><span class="rtag">langchain</span><span class="rtag">RAG</span><span class="rtag">local-llm</span><span class="rtag">agents</span></div>
+    </div>
+    <div class="repo-c">
+      <div class="rh">
+        <div class="rname">local-chatgpt-with-DeepSeek</div>
+        <div class="rlang lpy">Python</div>
+      </div>
+      <div class="rdesc">Self-hosted ChatGPT-style interface running DeepSeek models locally. Signals awareness of inference infrastructure, quantized models, and privacy-first AI deployment.</div>
+      <div class="rtags"><span class="rtag">deepseek</span><span class="rtag">local-inference</span><span class="rtag">python</span></div>
+    </div>
+    <div class="repo-c">
+      <div class="rh">
+        <div class="rname">local-llama3.2-ocr-vision</div>
+        <div class="rlang lpy">Python</div>
+      </div>
+      <div class="rdesc">Multimodal local pipeline combining LLaMA 3.2 with OCR and vision capabilities. Demonstrates ability to chain vision models with text LLMs for document-level AI.</div>
+      <div class="rtags"><span class="rtag">llama3.2</span><span class="rtag">ocr</span><span class="rtag">multimodal</span><span class="rtag">vision</span></div>
+    </div>
+    <div class="repo-c">
+      <div class="rh">
+        <div class="rname">linkedin-banner-generation-ai</div>
+        <div class="rlang lts">TypeScript</div>
+      </div>
+      <div class="rdesc">AI-powered product for generating LinkedIn banners. Complete user-facing application — not a notebook experiment — signals product engineering sensibility in AI work.</div>
+      <div class="rtags"><span class="rtag">typescript</span><span class="rtag">generative-ai</span><span class="rtag">product</span></div>
+    </div>
+    <div class="repo-c">
+      <div class="rh">
+        <div class="rname">FastAPi-learn</div>
+        <div class="rlang lpy">Python</div>
+      </div>
+      <div class="rdesc">FastAPI learning and implementation reference. Indicates active skill-building in async Python API design — a critical skill for modern AI backend services.</div>
+      <div class="rtags"><span class="rtag">fastapi</span><span class="rtag">python</span><span class="rtag">async</span><span class="rtag">apis</span></div>
+    </div>
+    <div class="repo-c">
+      <div class="rh">
+        <div class="rname">vigneshn-codes (Profile README)</div>
+        <div class="rlang lts">README</div>
+      </div>
+      <div class="rdesc">Highly detailed profile README with categorized tech stack badges, GitHub stats, streak metrics, and social links. Indicates brand-awareness and community-facing identity management.</div>
+      <div class="rtags"><span class="rtag">profile</span><span class="rtag">brand</span><span class="rtag">visibility</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 6 — BLINDSPOTS + HABITS -->
+<div class="sec-div" style="animation-delay:0.2s"><span class="idx">06</span><h2>Blind Spots & Habits</h2><div class="rule"></div></div>
+<div class="grid-3">
+
+  <div class="card col2" style="animation-delay:0.1s">
+    <div class="card-shine"></div>
+    <div class="clabel"><span class="cdot pink"></span>Blind Spots</div>
+    <div class="bs-list">
+      <div class="bs-item">
+        <div class="bs-ic">⚠</div>
+        <div>
+          <div class="bs-title">Limited Infrastructure & DevOps Depth</div>
+          <div class="bs-desc">Despite extensive backend and AI work, the declared infrastructure tooling is narrow — only Docker, Azure, and Nginx. No Kubernetes, Terraform, CI/CD pipelines, or cloud orchestration repos are visible. For a lead engineer building AI systems at enterprise scale, this is a notable gap when compared to peers in MLOps or platform engineering.</div>
+        </div>
+      </div>
+      <div class="bs-item">
+        <div class="bs-ic">⚠</div>
+        <div>
+          <div class="bs-title">Low Community Visibility Relative to Experience Level</div>
+          <div class="bs-desc">With 11+ years of experience and a Lead Engineer title, 4 followers and 7 stars across 76 repos is a mismatch. Absence of technical blog posts (though Medium is linked), OSS contributions, or community-facing talks means this developer's public engineering brand significantly underrepresents their actual depth.</div>
+        </div>
+      </div>
+      <div class="bs-item">
+        <div class="bs-ic">⚠</div>
+        <div>
+          <div class="bs-title">AI Work Skewed Toward Application Layer, Not Core ML</div>
+          <div class="bs-desc">The tech stack and repos consistently reflect LLM application development (RAG, LangChain, prompt engineering) rather than model training, fine-tuning, or evaluation research. This is not necessarily a weakness for a product-focused engineer, but limits trajectory toward ML engineering or AI research roles.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="animation-delay:0.15s">
+    <div class="card-shine"></div>
+    <div class="clabel"><span class="cdot"></span>Coding Habits</div>
+    <div class="hab-list">
+      <div class="hab-item">
+        <div class="hab-num">①</div>
+        <div class="hab-txt"><strong>Framework-First Approach.</strong> Consistently builds with LangChain and LangGraph abstractions rather than raw LLM APIs. Pragmatic engineering — values velocity and composability over control.</div>
+      </div>
+      <div class="hab-item">
+        <div class="hab-num">②</div>
+        <div class="hab-txt"><strong>Local-First Experimentation.</strong> Multiple local LLM repos indicate preference for running models offline during experimentation — privacy-conscious and compute-aware development style.</div>
+      </div>
+      <div class="hab-item">
+        <div class="hab-num">③</div>
+        <div class="hab-txt"><strong>Rapid Prototyping into Product.</strong> Quickdraw achievement signals fast issue-close cycles. LinkedIn banner AI repo shows ability to ship usable AI products, not just technical demos.</div>
+      </div>
+      <div class="hab-item">
+        <div class="hab-num">④</div>
+        <div class="hab-txt"><strong>Exploratory Breadth.</strong> 76 repos spanning RAG, OCR vision, FastAPI, TypeScript apps, and ML models. Horizontal sampling style — builds quickly across domains, less focused on deep-diving single systems.</div>
+      </div>
+      <div class="hab-item">
+        <div class="hab-num">⑤</div>
+        <div class="hab-txt"><strong>Public Brand Investment.</strong> Detailed README with stats, badges, streak counters signals intention to build a public engineering identity — uncommon among senior engineers of this tenure.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SECTION 7 — COLLAB -->
+<div class="sec-div" style="animation-delay:0.2s"><span class="idx">07</span><h2>Collaboration Style</h2><div class="rule"></div></div>
+<div class="card col3" style="animation-delay:0.1s">
+  <div class="card-shine"></div>
+  <div class="clabel"><span class="cdot teal"></span>Inferred Collaboration Signals</div>
+  <div class="cl-grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="cl-item">
+      <div class="cl-lbl">Work Mode</div>
+      <div class="cl-val">Team Lead</div>
+      <div class="cl-sub">Leads cross-functional teams at PwC. Indicates comfort with delegation, coordination, and stakeholder communication in delivery-oriented environments.</div>
+    </div>
+    <div class="cl-item">
+      <div class="cl-lbl">OSS Style</div>
+      <div class="cl-val">Consumer, not Contributor</div>
+      <div class="cl-sub">76 public repos, mostly personal builds. Pull Shark achievement shows some PR activity but no upstream OSS contributions to major public projects are evidenced.</div>
+    </div>
+    <div class="cl-item">
+      <div class="cl-lbl">Visibility Mode</div>
+      <div class="cl-val">Building in Public (Early)</div>
+      <div class="cl-sub">Invested profile README and linked Medium blog suggest intent to build external presence. Low follower count indicates this is an emerging rather than established posture.</div>
+    </div>
+    <div class="cl-item">
+      <div class="cl-lbl">Documentation</div>
+      <div class="cl-val">Profile-Level Only</div>
+      <div class="cl-sub">Strong README on profile page; individual repo documentation quality is not publicly evidenced. Documentation appears brand-focused rather than contributor-focused.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 8 — ROLES -->
+<div class="sec-div" style="animation-delay:0.2s"><span class="idx">08</span><h2>Suggested Career Roles</h2><div class="rule"></div></div>
+<div class="card col3" style="animation-delay:0.1s">
+  <div class="card-shine"></div>
+  <div class="clabel"><span class="cdot"></span>Role Fit Assessment</div>
+  <div class="roles-grid">
+    <div class="role-c primary">
+      <div class="role-fit rf-p">Best Fit</div>
+      <div class="role-ic">🤖</div>
+      <div class="role-nm">AI/GenAI Product Engineer</div>
+      <div class="role-pct">96% match</div>
+      <div class="role-bar"><div class="role-fill" style="width:96%"></div></div>
+    </div>
+    <div class="role-c primary">
+      <div class="role-fit rf-p">Best Fit</div>
+      <div class="role-ic">🧱</div>
+      <div class="role-nm">Senior Full-Stack Engineer (AI-Enabled)</div>
+      <div class="role-pct">91% match</div>
+      <div class="role-bar"><div class="role-fill" style="width:91%"></div></div>
+    </div>
+    <div class="role-c primary">
+      <div class="role-fit rf-p">Best Fit</div>
+      <div class="role-ic">🏗</div>
+      <div class="role-nm">Lead / Principal Engineer (Enterprise)</div>
+      <div class="role-pct">88% match</div>
+      <div class="role-bar"><div class="role-fill" style="width:88%"></div></div>
+    </div>
+    <div class="role-c emerging">
+      <div class="role-fit rf-e">Emerging</div>
+      <div class="role-ic">⚙️</div>
+      <div class="role-nm">LLM Platform / MLOps Engineer</div>
+      <div class="role-pct">65% match</div>
+      <div class="role-bar"><div class="role-fill v" style="width:65%"></div></div>
+    </div>
+    <div class="role-c emerging">
+      <div class="role-fit rf-e">Emerging</div>
+      <div class="role-ic">🧠</div>
+      <div class="role-nm">AI Solutions Architect</div>
+      <div class="role-pct">70% match</div>
+      <div class="role-bar"><div class="role-fill v" style="width:70%"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl">Developer Assessment · vigneshn-codes · March 2026 · Based on public GitHub data</div>
+  <div class="fr">
+    <span>github.com/vigneshn-codes</span>
+    · Experience: <em>11+ years</em>
+    · Primary Domain: <em>AI / GenAI / Full-Stack</em>
+  </div>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+// Animate bars on load/reveal
+function animate() {
+  document.querySelectorAll('[data-w]').forEach((el, i) => {
+    setTimeout(() => { el.style.width = el.getAttribute('data-w'); }, 400 + i * 70);
+  });
+}
+
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.card, .sec-div').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(22px)';
+  el.style.transition = 'opacity 0.65s ease, transform 0.65s ease';
+  obs.observe(el);
+});
+
+window.addEventListener('load', animate);
+</script>
+</body>
+</html>
